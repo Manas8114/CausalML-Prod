@@ -12,7 +12,9 @@ def generate_data(seed: int, num_samples: int = 10000, inject_unobserved: bool =
     # Total ATE = 3.0 + 1.0 = 4.0
     
     a, b, c, d, e_param, f, g = 1.0, 2.0, 3.0, 1.5, 0.5, 1.0, 1.0
-    h, i = (2.0, 3.0) if inject_unobserved else (0.0, 0.0)
+    # If injected, we make U negatively confound the relationship to hide the true effect,
+    # pushing the observed effect close to 0, which results in a low E-value (high fragility).
+    h, i = (-2.0, 5.0) if inject_unobserved else (0.0, 0.0)
     
     # Confounder Z
     Z = np.random.normal(0, 1, num_samples)

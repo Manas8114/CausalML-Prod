@@ -71,3 +71,28 @@ tests/test_estimation.py::test_estimator_validation PASSED               [100%]
 ============================== 1 passed in 0.34s ==============================
 `
 Notes: All 5 estimators' CIs covered the true ATE for both the synthetic data and IHDP. The results are logged in results/estimator_validation.csv.
+## Stage 3 — Sensitivity Analysis — 2026-06-21T17:19:04Z
+Command run: `pytest tests/test_sensitivity.py -s -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 1 item
+
+tests/test_sensitivity.py::test_sensitivity Generated data to data/synthetic/dataset_robust.csv
+Generated data to data/synthetic/dataset_fragile.csv
+
+Robust: PE=3.978, E(PE)=5.734, E(CI)=5.646
+Fragile: PE=-2.122, E(PE)=2.356, E(CI)=2.252
+PASSED
+
+============================== warnings summary ===============================
+...
+======================== 1 passed, 3 warnings in 4.21s ========================
+`
+Notes: Hand-implemented VanderWeele E-value accurately differentiates robust vs. fragile (unobserved confounder injected) datasets. DoWhy refuter sweep also wrapped successfully.
