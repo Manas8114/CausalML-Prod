@@ -109,6 +109,7 @@ class CausalForestEstimator(BaseEstimator):
                               model_t=RandomForestClassifier(n_estimators=50),
                               discrete_treatment=True,
                               cv=3)
+        self.model = est
         
         X = data[adjustment_set]
         T = data[treatment]

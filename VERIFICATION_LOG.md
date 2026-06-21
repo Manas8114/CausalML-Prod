@@ -116,3 +116,24 @@ PASSED
 ============================== 1 passed in 5.36s ==============================
 `
 Notes: DoWhy's placebo treatment, random common cause, and subset data refuters successfully run and pass the p>0.05 checks for the robust synthetic dataset.
+## Stage 5 — FastAPI Service — 2026-06-21T17:29:10Z
+Command run: `pytest tests/test_api.py -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 4 items
+
+tests/test_api.py::test_health PASSED                                    [ 25%]
+tests/test_api.py::test_identify PASSED                                  [ 50%]
+tests/test_api.py::test_estimate PASSED                                  [ 75%]
+tests/test_api.py::test_predict_cate PASSED                              [100%]
+
+======================== 4 passed, 6 warnings in 6.94s ========================
+`
+Notes: FastAPI endpoints /identify, /estimate, and /predict_cate built and tested successfully. Context manager used for TestClient to ensure startup tasks (like training the default CausalForestDML for CATE) finish correctly.
