@@ -1,0 +1,28 @@
+[project]
+name = "causalml-prod"
+version = "0.1.0"
+description = "Production-grade causal inference platform"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "dowhy>=0.11.1",
+    "econml>=0.15.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.29.0",
+    "feast>=0.36.0",
+    "dagster>=1.7.0",
+    "mlflow>=2.11.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "networkx>=3.2.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
