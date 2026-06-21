@@ -193,3 +193,22 @@ tests/test_ui.py::test_dag_editor_app PASSED                             [100%]
 ============================== 1 passed in 1.35s ==============================
 `
 Notes: Streamlit application pp/main.py created with streamlit-agraph for interactive GML viewing and editing. Basic rendering tested successfully using streamlit.testing.
+## Stage 9 — Business Translation Layer — 2026-06-21T17:44:10Z
+Command run: `pytest tests/test_translation.py -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 2 items
+
+tests/test_translation.py::test_business_translation_positive PASSED     [ 50%]
+tests/test_translation.py::test_business_translation_negative PASSED     [100%]
+
+============================== 2 passed in 0.10s ==============================
+`
+Notes: Added BusinessInterpreter to compute Expected Profit per Treatment and ROI, formatting results into a clear markdown report with recommendations based on the 95% CI bound.
