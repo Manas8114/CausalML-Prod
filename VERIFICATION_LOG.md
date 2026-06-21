@@ -137,3 +137,22 @@ tests/test_api.py::test_predict_cate PASSED                              [100%]
 ======================== 4 passed, 6 warnings in 6.94s ========================
 `
 Notes: FastAPI endpoints /identify, /estimate, and /predict_cate built and tested successfully. Context manager used for TestClient to ensure startup tasks (like training the default CausalForestDML for CATE) finish correctly.
+## Stage 6 — Feast Feature Store — 2026-06-21T17:40:50Z
+Command run: `pytest tests/test_feature_store.py -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 2 items
+
+tests/test_feature_store.py::test_historical_features PASSED             [ 50%]
+tests/test_feature_store.py::test_online_features PASSED                 [100%]
+
+============================== 2 passed in 3.31s ==============================
+`
+Notes: Feast repository set up. Local file provider (parquet) mapped to patient_covariates FeatureView. Successfully applied and materialized to SQLite online store. Both historical point-in-time joins and online fetches verified.

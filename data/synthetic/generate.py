@@ -44,6 +44,7 @@ def generate_data(seed: int, num_samples: int = 10000, inject_unobserved: bool =
     timestamps = [base_time + pd.Timedelta(days=np.random.randint(0, 365)) for _ in range(num_samples)]
     
     df = pd.DataFrame({
+        'patient_id': [int(i) for i in range(num_samples)],
         'Z': Z,
         'N': N_cov,
         'T': T,
