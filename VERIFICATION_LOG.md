@@ -175,3 +175,21 @@ tests/test_orchestration.py::test_pipeline_materialization PASSED        [100%]
 ======================== 2 passed, 3 warnings in 9.75s ========================
 `
 Notes: Dagster assets built for data fetching, drift detection via scipy.stats.ks_2samp, and conditional ATE re-estimation. Materialization validated in-memory successfully.
+## Stage 8 — Visual DAG Editor — 2026-06-21T17:43:17Z
+Command run: `pytest tests/test_ui.py -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 1 item
+
+tests/test_ui.py::test_dag_editor_app PASSED                             [100%]
+
+============================== 1 passed in 1.35s ==============================
+`
+Notes: Streamlit application pp/main.py created with streamlit-agraph for interactive GML viewing and editing. Basic rendering tested successfully using streamlit.testing.
