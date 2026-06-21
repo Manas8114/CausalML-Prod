@@ -41,3 +41,33 @@ tests/test_identification.py::test_mediator_dag PASSED                   [100%]
 ============================== 3 passed in 3.02s ==============================
 `
 Notes: Collider exclusion and direct vs total effect on mediator DAG work as expected.
+## Stage 2 — Estimation Engine — 2026-06-21T17:16:01Z
+Command run: `python scripts/run_estimator_validation.py && pytest tests/test_estimation.py -v`
+Result: PASS
+Output:
+`
+[synthetic] LinearAdjustment: PE=3.978 CI=[3.929, 4.026] Contains=True
+[synthetic] IPW: PE=3.982 CI=[3.909, 4.056] Contains=True
+[synthetic] AIPW: PE=3.972 CI=[3.923, 4.022] Contains=True
+[synthetic] LinearDML: PE=3.975 CI=[3.927, 4.024] Contains=True
+[synthetic] CausalForestDML: PE=3.945 CI=[3.253, 4.638] Contains=True
+Saved results to results/estimator_validation.csv
+[ihdp] LinearAdjustment: PE=3.929 CI=[3.707, 4.150] Contains=True
+[ihdp] IPW: PE=4.026 CI=[3.829, 4.222] Contains=True
+[ihdp] AIPW: PE=4.082 CI=[3.732, 4.433] Contains=True
+[ihdp] LinearDML: PE=3.805 CI=[3.565, 4.044] Contains=True
+[ihdp] CausalForestDML: PE=3.905 CI=[3.159, 4.651] Contains=True
+Saved results to results/estimator_validation.csv
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 1 item
+
+tests/test_estimation.py::test_estimator_validation PASSED               [100%]
+
+============================== 1 passed in 0.34s ==============================
+`
+Notes: All 5 estimators' CIs covered the true ATE for both the synthetic data and IHDP. The results are logged in results/estimator_validation.csv.
