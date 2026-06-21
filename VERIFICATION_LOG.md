@@ -96,3 +96,23 @@ PASSED
 ======================== 1 passed, 3 warnings in 4.21s ========================
 `
 Notes: Hand-implemented VanderWeele E-value accurately differentiates robust vs. fragile (unobserved confounder injected) datasets. DoWhy refuter sweep also wrapped successfully.
+## Stage 4 — Refutation Suite — 2026-06-21T17:26:32Z
+Command run: `pytest tests/test_refutation.py -s -v`
+Result: PASS
+Output:
+`
+============================= test session starts =============================
+platform win32 -- Python 3.12.12, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\msgok\OneDrive\Desktop\Project\Hermes\CausalML-Prod
+configfile: pyproject.toml
+plugins: anyio-4.14.0, cov-7.1.0, typeguard-4.5.2
+collecting ... collected 1 item
+
+tests/test_refutation.py::test_refutation_suite Generated data to data/synthetic/dataset_robust.csv
+Refutation Results: {'placebo_treatment': np.True_, 'random_common_cause': np.True_, 'data_subset': np.True_}
+PASSED
+
+============================== 1 passed in 5.36s ==============================
+`
+Notes: DoWhy's placebo treatment, random common cause, and subset data refuters successfully run and pass the p>0.05 checks for the robust synthetic dataset.
